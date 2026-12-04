@@ -1,13 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teammap: a distributed team directory on a live day/night world map, with local times, distances from you and a time-zone meeting planner.">
+  <title>Teammap · Where is everyone, and when can we meet?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">team<b>map</b></div>
+    <div class="you">
+      <label for="pc" class="sr-only">Your UK postcode</label>
+      <input id="pc" placeholder="Your UK postcode, e.g. TS1 3BA" autocomplete="postal-code">
+      <button id="pc-go" class="btn">Set</button>
+      <button id="geo" class="btn ghost" title="Use my location">📍</button>
+      <span id="you-label" class="you-label"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-card">
+      <div class="map-tools">
+        <div class="seg" role="group" aria-label="Zoom">
+          <button data-view="world" class="on">World</button><button data-view="europe">Europe</button><button data-view="uk">UK &amp; Ireland</button>
+        </div>
+        <span class="utc" id="utc"></span>
+      </div>
+      <div class="map-wrap">
+        <svg id="map" role="img" aria-label="World map of team locations with day and night"></svg>
+        <div id="pin-tip" class="pin-tip" hidden></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="people-card">
+      <div class="people-head">
+        <h1>The team <small id="count"></small></h1>
+        <input id="q" type="search" placeholder="Search name, skill or city…" aria-label="Search team">
+      </div>
+      <div class="chips" id="teams"></div>
+      <ul id="people" class="people"></ul>
+    </section>
+
+    <section class="planner-card">
+      <div class="planner-head">
+        <h2>Meeting planner</h2>
+        <p class="hint">Tick people in the list, pick a weekday, and see when they’re all working. Times are shown in <b id="my-tz"></b>.</p>
+        <div class="planner-controls">
+          <label>Date <input id="date" type="date"></label>
+          <button id="pick-all" class="btn ghost">Select all</button>
+          <button id="pick-none" class="btn ghost">Clear</button>
+        </div>
+      </div>
+      <div id="planner"></div>
+    </section>
+  </main>
+
+  <footer class="foot">Built by <a href="https://github.com/shyamgunturi">Shyam Gunturi</a> · Team members are fictional; cities, time zones and maths are real. Map outlines: Natural Earth via world.geo.json (public domain). Postcodes: postcodes.io. Sun position: NOAA approximation. <a href="https://github.com/shyamgunturi/profile-location-web">Source</a></footer>
+  <script type="module" src="src/app.js"></script>
+</body>
 </html>
